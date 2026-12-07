@@ -1339,3 +1339,30 @@
     transition:transform .4s ease, opacity .4s ease, visibility 0s linear 0s;
   }
 }
+
+/* FESTIVE */
+#twfFest{ position:fixed; inset:0; pointer-events:none; z-index:90; overflow:hidden; }
+#twfFest i{ position:absolute; top:-12px; border-radius:50%; opacity:0; background:rgba(108,70,156,.35); animation:twfFall linear infinite; }
+#twfFest i.g{ background:#E8AC4E; box-shadow:0 0 8px rgba(232,172,78,.7); }
+#twfFest i.w{ background:#fff; box-shadow:0 0 6px rgba(255,255,255,.8), 0 0 0 1px rgba(108,70,156,.12); }
+@keyframes twfFall{
+  0%{ transform:translate3d(0,-12px,0); opacity:0; }
+  10%{ opacity:.85; }
+  90%{ opacity:.7; }
+  100%{ transform:translate3d(36px,105vh,0); opacity:0; }
+}
+#twfGreet{
+  position:fixed; left:16px; bottom:16px; z-index:95;
+  width:min(290px, calc(100vw - 100px));
+  background:#301A4D; color:#fff; border-radius:16px; padding:16px 18px;
+  border:1px solid rgba(232,172,78,.55);
+  box-shadow:0 18px 40px -12px rgba(48,26,77,.55);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transform:translateY(24px); opacity:0; transition:transform .5s ease, opacity .5s ease;
+}
+#twfGreet.show{ transform:none; opacity:1; }
+#twfGreet strong{ display:block; font-family:'Fredoka',sans-serif; font-weight:600; font-size:16px; color:#E8AC4E; margin:0 18px 4px 0; }
+#twfGreet span{ display:block; font-size:13px; line-height:1.45; color:#E9E1F3; margin-bottom:12px; }
+#twfGreet a{ display:inline-block; background:#E8AC4E; color:#301A4D; font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; text-decoration:none; }
+#twfGreet button{ position:absolute; top:6px; right:10px; background:none; border:0; color:#fff; font-size:22px; line-height:1; cursor:pointer; padding:2px 4px; }
+@media (prefers-reduced-motion:reduce){ #twfGreet{ transition:none; } }
