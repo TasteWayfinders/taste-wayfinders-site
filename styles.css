@@ -1369,7 +1369,7 @@
 
 /* FESTIVE HAT + TREES */
 header a[aria-label="Taste Wayfinders home"]{ position:relative; display:inline-block; }
-.twf-hat{ position:absolute; left:-9px; top:-15px; width:34px; height:30px; pointer-events:none; transform:rotate(-14deg); filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); z-index:2; }
+.twf-hat{ position:absolute; left:-7px; top:-15px; width:31px; height:26px; pointer-events:none; transform:rotate(-26deg); filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); z-index:2; }
 #twfTrees{ position:absolute; left:0; right:0; bottom:0; height:24px; display:flex; justify-content:space-around; align-items:flex-end; pointer-events:none; overflow:hidden; transition:opacity .3s ease; }
 header.scrolled #twfTrees{ opacity:0; }
 #twfTrees svg{ width:20px; height:24px; flex:none; }
