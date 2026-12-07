@@ -450,3 +450,50 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
 })();
 
 (function(){ try{ function fix(){ document.querySelectorAll('.footer-bottom a').forEach(function(a){ var t=(a.textContent||'').trim(); if(t==='Privacy Policy') a.setAttribute('href','privacy.html'); else if(t==='Terms') a.setAttribute('href','terms.html'); }); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix(); }catch(e){} })();
+
+
+/* FESTIVE: seasonal sparkles and greeting (1 Dec to 6 Jan) */
+(function () {
+  try {
+    var n = new Date(), m = n.getMonth(), d = n.getDate();
+    if (!(m === 11 || (m === 0 && d <= 6))) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var path = location.pathname;
+    function init() {
+      if (document.getElementById('twfFest') || document.getElementById('twfGreet')) return;
+      if (!calm) {
+        var w = document.createElement('div');
+        w.id = 'twfFest';
+        w.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < 26; i++) {
+          var s = document.createElement('i');
+          var z = 3 + Math.random() * 5;
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.width = z + 'px';
+          s.style.height = z + 'px';
+          s.style.animationDuration = (9 + Math.random() * 10) + 's';
+          s.style.animationDelay = (-Math.random() * 16) + 's';
+          s.className = i % 3 === 0 ? 'g' : (i % 3 === 1 ? '' : 'w');
+          w.appendChild(s);
+        }
+        document.body.appendChild(w);
+      }
+      if (/consultation|account|apply|eligibility/.test(path)) return;
+      var seen = false;
+      try { seen = sessionStorage.getItem('twfFestSeen') === '1'; } catch (e) {}
+      if (seen) return;
+      var c = document.createElement('div');
+      c.id = 'twfGreet';
+      c.setAttribute('role', 'status');
+      c.innerHTML = '<button type="button" aria-label="Dismiss greeting">&times;</button><strong>Season’s Greetings from Taste Wayfinders</strong><span>Planning your 2027 travel or visa application? Start with a consultation.</span><a href="consultation.html">Book a consultation</a>';
+      document.body.appendChild(c);
+      c.querySelector('button').addEventListener('click', function () {
+        c.classList.remove('show');
+        try { sessionStorage.setItem('twfFestSeen', '1'); } catch (e) {}
+        setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 600);
+      });
+      setTimeout(function () { c.classList.add('show'); }, 2500);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  } catch (e) {}
+})();
