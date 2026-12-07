@@ -1352,8 +1352,8 @@
   100%{ transform:translate3d(36px,105vh,0); opacity:0; }
 }
 #twfGreet{
-  position:fixed; left:16px; bottom:16px; z-index:95;
-  width:min(290px, calc(100vw - 100px));
+  position:fixed; right:16px; bottom:84px; z-index:95;
+  width:min(290px, calc(100vw - 32px));
   background:#301A4D; color:#fff; border-radius:16px; padding:16px 18px;
   border:1px solid rgba(232,172,78,.55);
   box-shadow:0 18px 40px -12px rgba(48,26,77,.55);
@@ -1366,3 +1366,15 @@
 #twfGreet a{ display:inline-block; background:#E8AC4E; color:#301A4D; font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; text-decoration:none; }
 #twfGreet button{ position:absolute; top:6px; right:10px; background:none; border:0; color:#fff; font-size:22px; line-height:1; cursor:pointer; padding:2px 4px; }
 @media (prefers-reduced-motion:reduce){ #twfGreet{ transition:none; } }
+
+/* FESTIVE HAT + TREES */
+header a[aria-label="Taste Wayfinders home"]{ position:relative; display:inline-block; }
+.twf-hat{ position:absolute; left:-9px; top:-15px; width:34px; height:30px; pointer-events:none; transform:rotate(-14deg); filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); z-index:2; }
+#twfTrees{ position:absolute; left:0; right:0; bottom:0; height:24px; display:flex; justify-content:space-around; align-items:flex-end; pointer-events:none; overflow:hidden; transition:opacity .3s ease; }
+header.scrolled #twfTrees{ opacity:0; }
+#twfTrees svg{ width:20px; height:24px; flex:none; }
+#twfTrees svg:nth-child(even){ width:15px; height:18px; }
+@keyframes twfTw{ 0%,100%{ opacity:.25; transform:scale(.7); } 50%{ opacity:1; transform:scale(1.25); } }
+#twfTrees .gl{ transform-box:fill-box; transform-origin:center; animation:twfTw 1.8s ease-in-out infinite; }
+@media (max-width:900px){ #twfTrees{ display:none; } }
+@media (prefers-reduced-motion:reduce){ #twfTrees .gl{ animation:none; opacity:.9; } }
