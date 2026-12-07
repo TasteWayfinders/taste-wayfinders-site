@@ -478,6 +478,32 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
         }
         document.body.appendChild(w);
       }
+      var logoLink = document.querySelector('header a[aria-label="Taste Wayfinders home"]');
+      if (logoLink && !logoLink.querySelector('.twf-hat')) {
+        var hat = document.createElement('span');
+        hat.className = 'twf-hat';
+        hat.setAttribute('aria-hidden', 'true');
+        hat.innerHTML = '<svg viewBox="0 0 40 34" width="100%" height="100%"><path d="M5 27C6 13 15 5 29 6L35 8C30 13 33 21 37 27Z" fill="#D7263D"/><path d="M5 27C6 20 9 15 14 11C12 17 13 22 16 27Z" fill="#B71C30"/><rect x="2" y="24" width="37" height="9" rx="4.5" fill="#fff"/><circle cx="35" cy="7" r="4.5" fill="#fff"/></svg>';
+        logoLink.appendChild(hat);
+      }
+      var hdr = document.querySelector('header');
+      if (hdr && !document.getElementById('twfTrees')) {
+        var tw = document.createElement('div');
+        tw.id = 'twfTrees';
+        tw.setAttribute('aria-hidden', 'true');
+        var orn = ['#E8AC4E', '#FF8069', '#fff', '#E8AC4E'];
+        var pts = [[15, 10], [10, 20], [20, 24], [14, 30], [8, 31]];
+        var th = '';
+        for (var t = 0; t < 26; t++) {
+          var g = '';
+          for (var k = 0; k < pts.length; k++) {
+            g += '<circle class="gl" cx="' + pts[k][0] + '" cy="' + pts[k][1] + '" r="1.6" fill="' + orn[(t + k) % 4] + '" style="animation-delay:' + (((t * 7 + k * 3) % 18) / 10) + 's"/>';
+          }
+          th += '<svg viewBox="0 0 30 40"><rect x="13" y="34" width="4" height="6" fill="#6B4423"/><polygon points="15,6 25,17 5,17" fill="#1F7A6D"/><polygon points="15,13 27,27 3,27" fill="#23917F"/><polygon points="15,21 29,35 1,35" fill="#2BA58F"/><polygon points="15,0 16.8,4.2 21,4.6 17.8,7.4 18.8,11.6 15,9.4 11.2,11.6 12.2,7.4 9,4.6 13.2,4.2" fill="#E8AC4E"/>' + g + '</svg>';
+        }
+        tw.innerHTML = th;
+        hdr.appendChild(tw);
+      }
       if (/consultation|account|apply|eligibility/.test(path)) return;
       var seen = false;
       try { seen = sessionStorage.getItem('twfFestSeen') === '1'; } catch (e) {}
