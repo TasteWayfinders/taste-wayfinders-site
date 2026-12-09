@@ -456,7 +456,8 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
 (function () {
   try {
     var n = new Date(), m = n.getMonth(), d = n.getDate();
-    if (!(m === 11 || (m === 0 && d <= 6))) return;
+    var nowT = Date.now();
+    if (nowT < 1796079600000 || nowT >= 1799190000000) return;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var path = location.pathname;
     function init() {
@@ -474,6 +475,13 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
           s.style.animationDuration = (9 + Math.random() * 10) + 's';
           s.style.animationDelay = (-Math.random() * 16) + 's';
           s.className = i % 3 === 0 ? 'g' : (i % 3 === 1 ? '' : 'w');
+          if (i % 5 === 0) {
+            s.className = 'f';
+            s.textContent = '\u2744';
+            s.style.width = 'auto';
+            s.style.height = 'auto';
+            s.style.fontSize = (9 + Math.random() * 9) + 'px';
+          }
           w.appendChild(s);
         }
         document.body.appendChild(w);
@@ -521,5 +529,59 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
       setTimeout(function () { c.classList.add('show'); }, 2500);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  } catch (e) {}
+})();
+
+
+/* FESTIVE HERO: chalet scene, baubles, festive pill (1 Dec 2026 to 6 Jan 2027, Lagos time) */
+(function () {
+  try {
+    var now = Date.now();
+    if (now < 1796079600000 || now >= 1799190000000) return;
+    function build() {
+      var hero = document.querySelector('.hero');
+      if (!hero || hero.querySelector('.twf-xmas')) return;
+      hero.classList.add('twf-xmas-on');
+      var pine = '<symbol id="twfP" viewBox="0 0 40 70"><rect x="17" y="62" width="6" height="8" fill="#2a1a12"/><polygon points="20,0 34,26 6,26" fill="#16463f"/><polygon points="20,14 38,46 2,46" fill="#1a524a"/><polygon points="20,30 40,66 0,66" fill="#1e5d54"/><polygon points="20,0 26,11 14,11" fill="#f4effa"/><polygon points="20,14 27,27 13,27" fill="#f4effa"/><polygon points="20,30 28,45 12,45" fill="#f4effa"/></symbol>';
+      var house = '<symbol id="twfH" viewBox="0 0 120 90"><rect x="10" y="42" width="100" height="46" fill="#3a2316"/><rect x="88" y="14" width="11" height="22" fill="#3a2316"/><rect x="86" y="11" width="15" height="5" fill="#f4effa"/><polygon points="0,46 60,6 120,46" fill="#f4effa"/><polygon points="9,46 60,16 111,46 120,46 60,6 0,46" fill="#d9cfe9"/><rect x="22" y="54" width="17" height="19" fill="#ffc857" class="win"/><rect x="51" y="54" width="17" height="19" fill="#ffc857" class="win"/><rect x="80" y="54" width="17" height="19" fill="#ffc857" class="win"/><rect x="10" y="84" width="100" height="6" fill="#f4effa"/></symbol>';
+      var peaks = [[110, 84], [320, 78], [560, 90], [820, 80], [1070, 92]];
+      var caps = '';
+      for (var i = 0; i < peaks.length; i++) {
+        var x = peaks[i][0], y = peaks[i][1];
+        caps += '<polygon points="' + x + ',' + y + ' ' + (x - 22) + ',' + (y + 24) + ' ' + (x - 8) + ',' + (y + 18) + ' ' + (x + 3) + ',' + (y + 27) + ' ' + (x + 12) + ',' + (y + 19) + ' ' + (x + 23) + ',' + (y + 25) + '" fill="#efe9f8" opacity=".85"/>';
+      }
+      var pines = '';
+      var pp = [[8, 48], [52, 40], [92, 52], [250, 38], [520, 36], [640, 46], [684, 38], [905, 42], [1120, 52], [1160, 44], [1078, 36]];
+      for (var j = 0; j < pp.length; j++) {
+        pines += '<use href="#twfP" x="' + pp[j][0] + '" y="' + (150 - pp[j][1]) + '" width="' + (pp[j][1] * 0.57) + '" height="' + pp[j][1] + '"/>';
+      }
+      var houses = '';
+      var hh = [[150, 96], [410, 84], [770, 100], [1000, 88]];
+      for (var k = 0; k < hh.length; k++) {
+        var hw = hh[k][1], hht = hw * 0.75;
+        houses += '<use href="#twfH" x="' + hh[k][0] + '" y="' + (147 - hht * 0.978) + '" width="' + hw + '" height="' + hht + '"/>';
+      }
+      var scene = '<svg class="twf-scene" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="twfSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f3"/><stop offset="1" stop-color="#e3d9f1"/></linearGradient>' + pine + house + '</defs>' +
+        '<path d="M0 170V100L110 84L200 100L320 78L440 100L560 90L690 104L820 80L950 100L1070 92L1200 104V170Z" fill="#5a3d8a" opacity=".5"/>' + caps +
+        '<path d="M0 170V128C150 112 300 138 460 124C640 110 780 136 950 122C1070 112 1140 124 1200 118V170Z" fill="#2e1b4f"/>' +
+        pines + houses +
+        '<path d="M0 170V150C200 140 380 156 600 148C820 140 1000 156 1200 146V170Z" fill="url(#twfSnow)"/></svg>';
+      var wrap = document.createElement('div');
+      wrap.className = 'twf-xmas';
+      wrap.setAttribute('aria-hidden', 'true');
+      var bauble = function (cls) { return '<span class="b ' + cls + '"></span>'; };
+      wrap.innerHTML = scene + '<div class="twf-baubles">' + bauble('b1') + bauble('b2') + bauble('b3') + bauble('b4') + '</div>';
+      var cf = hero.querySelector('.color-field');
+      if (cf && cf.nextSibling) hero.insertBefore(wrap, cf.nextSibling); else hero.insertBefore(wrap, hero.firstChild);
+      var all = hero.querySelectorAll('*');
+      for (var q = 0; q < all.length; q++) {
+        var e = all[q];
+        if (e.children.length === 0 && /Africa to the world/.test(e.textContent)) {
+          e.textContent = 'Merry Christmas & a Happy New Year';
+          break;
+        }
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   } catch (e) {}
 })();
