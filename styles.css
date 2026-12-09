@@ -1378,3 +1378,30 @@ header.scrolled #twfTrees{ opacity:0; }
 #twfTrees .gl{ transform-box:fill-box; transform-origin:center; animation:twfTw 1.8s ease-in-out infinite; }
 @media (max-width:900px){ #twfTrees{ display:none; } }
 @media (prefers-reduced-motion:reduce){ #twfTrees .gl{ animation:none; opacity:.9; } }
+
+/* FESTIVE HERO */
+.hero.twf-xmas-on .hero-inner{ position:relative; z-index:2; }
+.hero.twf-xmas-on .scroll-cue{ z-index:3; }
+.twf-xmas{ position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.twf-scene{ position:absolute; left:0; right:0; bottom:0; width:100%; height:auto; min-height:90px; display:block; }
+.twf-scene .win{ animation:twfWin 3.4s ease-in-out infinite; }
+@keyframes twfWin{ 0%,100%{ opacity:1; } 45%{ opacity:.72; } 70%{ opacity:.92; } }
+.twf-baubles{ position:absolute; top:92px; right:5%; display:flex; gap:28px; align-items:flex-start; }
+.twf-baubles .b{ display:block; transform-origin:50% 0; animation:twfSway 4.2s ease-in-out infinite; }
+.twf-baubles .b::before{ content:''; display:block; width:1px; height:var(--h); margin:0 auto; background:rgba(255,255,255,.6); }
+.twf-baubles .b::after{ content:''; display:block; width:var(--s); height:var(--s); border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #fff 0 7%, var(--c) 9% 68%, rgba(0,0,0,.4) 100%);
+  box-shadow:0 8px 16px -6px rgba(0,0,0,.55); }
+.twf-baubles .b1{ --h:38px; --s:34px; --c:#6C469C; animation-duration:4.6s; }
+.twf-baubles .b2{ --h:78px; --s:30px; --c:#E8AC4E; animation-duration:3.8s; animation-delay:-1s; }
+.twf-baubles .b3{ --h:52px; --s:36px; --c:#F3E9D7; animation-duration:4.2s; animation-delay:-2s; }
+.twf-baubles .b4{ --h:30px; --s:28px; --c:#FF8069; animation-duration:3.5s; animation-delay:-.5s; }
+@keyframes twfSway{ 0%,100%{ transform:rotate(-5deg); } 50%{ transform:rotate(5deg); } }
+@media (max-width:720px){
+  .twf-baubles{ top:70px; right:4%; gap:16px; }
+  .twf-baubles .b3, .twf-baubles .b4{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  .twf-baubles .b, .twf-scene .win{ animation:none; }
+}
+#twfFest i.f{ background:none; box-shadow:none; border-radius:0; color:#fff; line-height:1; font-style:normal; text-shadow:0 0 4px rgba(108,70,156,.65), 0 0 1px rgba(108,70,156,.9); }
