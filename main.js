@@ -595,3 +595,41 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   } catch (e) {}
 })();
+
+/* ===== Email sign-up box (footer) ===== */
+(function () {
+  var wrap = document.querySelector('footer .container');
+  if (!wrap || document.getElementById('twf-sub')) return;
+  var st = document.createElement('style');
+  st.textContent = '.twf-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:22px 24px;margin:0 0 32px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.06)}' +
+    '.twf-sub-txt{flex:1 1 280px;color:#fff}.twf-sub-txt strong{display:block;font-size:18px;margin-bottom:4px}.twf-sub-txt span{font-size:14px;opacity:.82;line-height:1.5}' +
+    '.twf-sub-form{display:flex;gap:10px;flex:1 1 340px;max-width:460px}.twf-sub-form input[type=email]{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#fff;color:#222;font-size:15px}' +
+    '.twf-sub-form button{padding:12px 20px;border:0;border-radius:10px;background:#7b3fc4;color:#fff;font-weight:600;font-size:15px;cursor:pointer}.twf-sub-form button[disabled]{opacity:.6;cursor:default}' +
+    '.twf-sub-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}.twf-sub-msg{flex-basis:100%;margin:0;font-size:14px;color:#fff;min-height:0}.twf-sub-msg.err{color:#ffb4b4}' +
+    '@media(max-width:600px){.twf-sub-form{flex-direction:column;max-width:none}}';
+  document.head.appendChild(st);
+  var d = document.createElement('div');
+  d.id = 'twf-sub';
+  d.className = 'twf-sub';
+  d.innerHTML = '<div class="twf-sub-txt"><strong>Get visa &amp; travel updates</strong><span>Policy changes, processing times and practical tips from Taste Wayfinders. No spam. Unsubscribe anytime.</span></div>' +
+    '<form class="twf-sub-form" novalidate><input type="text" name="website" class="twf-sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required><button type="submit">Subscribe</button></form>' +
+    '<p class="twf-sub-msg" role="status" aria-live="polite"></p>';
+  wrap.insertBefore(d, wrap.firstChild);
+  var form = d.querySelector('form'), msg = d.querySelector('.twf-sub-msg'), btn = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.elements.email.value.trim();
+    msg.className = 'twf-sub-msg';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'twf-sub-msg err'; msg.textContent = 'Please enter a valid email address.'; return; }
+    btn.disabled = true; msg.textContent = 'Subscribing...';
+    fetch('/.netlify/functions/submit-subscriber', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, website: form.elements.website.value, source: location.pathname })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok && x.j && x.j.ok) { form.style.display = 'none'; msg.textContent = 'Thank you! You are subscribed. We will keep our emails useful.'; }
+        else { btn.disabled = false; msg.className = 'twf-sub-msg err'; msg.textContent = (x.j && x.j.error) || 'Something went wrong. Please try again.'; }
+      }).catch(function () { btn.disabled = false; msg.className = 'twf-sub-msg err'; msg.textContent = 'Network error. Please try again.'; });
+  });
+})();
