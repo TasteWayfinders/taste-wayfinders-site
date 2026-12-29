@@ -633,3 +633,25 @@ document.addEventListener('DOMContentLoaded', initNavAuthState);
       }).catch(function () { btn.disabled = false; msg.className = 'twf-sub-msg err'; msg.textContent = 'Network error. Please try again.'; });
   });
 })();
+
+/* twf-reviews: show approved client reviews on the home page */
+(function(){
+  var p=location.pathname.replace(/\/+$/,'');
+  if(p!==''&&p!=='/index'&&p!=='/index.html') return;
+  var foot=document.querySelector('footer'); if(!foot) return;
+  fetch('/.netlify/functions/get-reviews').then(function(r){return r.json();}).then(function(j){
+    var list=(j&&j.reviews)||[]; if(!list.length) return;
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    var sec=document.createElement('section'); sec.id='twf-reviews'; sec.style.cssText='padding:56px 0;background:#faf7fd;';
+    var cards=list.map(function(x){
+      var stars=''; for(var i=1;i<=5;i++) stars+= i<=x.rating?'\u2605':'\u2606';
+      return '<div style="background:#fff;border:1px solid #e6dff0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;">'+
+        '<div style="color:#f5a623;font-size:20px;letter-spacing:2px;">'+stars+'</div>'+
+        '<p style="margin:0;line-height:1.55;">\u201C'+esc(x.comment)+'\u201D</p>'+
+        '<div style="font-weight:700;margin-top:auto;">'+esc(x.name)+(x.service?'<span style="font-weight:500;color:#6b6578;"> \u00B7 '+esc(x.service)+'</span>':'')+'</div></div>';
+    }).join('');
+    sec.innerHTML='<div class="container"><h2 style="text-align:center;margin:0 0 24px;">What our clients say</h2>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">'+cards+'</div></div>';
+    foot.parentNode.insertBefore(sec,foot);
+  }).catch(function(){});
+})();
